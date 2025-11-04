@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Dockerized React App - Structure Showdown demo" />
+    <title>Dockerized React App</title>
+    <!-- favicon (optional) -->
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+  </head>
+  <body>
+    <noscript>
+      You need to enable JavaScript to run this app.
+    </noscript>
+    <div id="root"></div>
+    <!-- CRA will inject bundled scripts here -->
+  </body>
+</html>
+
+
+/* App.css - styles for the demo page */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 900px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 14px;
+  padding: 2.25rem;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+  backdrop-filter: blur(6px);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), #06b6d4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: white;
+  font-size: 20px;
+  box-shadow: 0 4px 18px rgba(79,70,229,0.18);
+}
+
+.title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+}
+
+/* content area */
+.content {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* left column (main info) */
+.main {
+  padding-right: 0.5rem;
+}
+
+.p {
+  color: #cfe6ff;
+  line-height: 1.55;
+  margin: 0 0 0.9rem 0;
+}
+
+/* small code-style block */
+.code {
+  background: var(--glass);
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+  font-size: 0.88rem;
+  color: #dbeafe;
+  border: 1px solid rgba(255,255,255,0.02);
+}
+
+/* right column (stats / actions) */
+.side {
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+  border-radius: 10px;
+  padding: 1rem;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.stat {
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  margin-bottom: 0.6rem;
+}
+
+.stat label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.stat value {
+  font-weight: 700;
+  color: #eaf2ff;
+}
+
+/* buttons */
+.buttons {
+  display:flex;
+  gap:0.5rem;
+  margin-top: 0.8rem;
+}
+
+.btn {
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background: linear-gradient(90deg, var(--accent), #06b6d4);
+  color: white;
+  box-shadow: 0 6px 20px rgba(79,70,229,0.14);
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--muted);
+  box-shadow: none;
+}
+
+/* responsive */
+@media (max-width: 820px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+  .side { order: 2; }
+}
+import React from "react";
+import "./App.css";
+
+function App() {
+  return (
+    <div className="app">
+      <div className="card">
+        <div className="header">
+          <div className="logo">DR</div>
+          <div>
+            <h1 className="title">Dockerized React App</h1>
+            <div className="subtitle">Multi-stage build • Node → Nginx • Production optimized</div>
+          </div>
+        </div>
+
+        <div className="content">
+          <div className="main">
+            <p className="p">
+              This demo shows a React single-page app served by Nginx after being built
+              in a Node.js builder stage (multi-stage Dockerfile). The final image only
+              contains static files, keeping the image small and suitable for production.
+            </p>
+
+            <div className="code">
+              <strong>Run locally (after building):</strong>
+              <div style={{marginTop:8}}>
+                docker run -p 8080:80 react-multistage-app
+              </div>
+            </div>
+
+            <p className="p" style={{marginTop:12}}>
+              The app is intentionally simple — replace or extend components and styles
+              as needed for your project.
+            </p>
+          </div>
+
+          <div className="side">
+            <div className="stat"><label>Served at</label><value>http://localhost:8080</value></div>
+            <div className="stat"><label>Build stage</label><value>node:18</value></div>
+            <div className="stat"><label>Run stage</label><value>nginx:alpine</value></div>
+
+            <div className="buttons">
+              <button className="btn">Open App</button>
+              <button className="btn ghost">View Dockerfile</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default App;
